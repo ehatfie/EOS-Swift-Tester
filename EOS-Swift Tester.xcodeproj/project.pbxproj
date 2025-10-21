@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		BAE644502E84E5F70070AEBA /* EOS-Swift in Frameworks */ = {isa = PBXBuildFile; productRef = BAE6444F2E84E5F70070AEBA /* EOS-Swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		BAE644322E84E5D60070AEBA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BAE644502E84E5F70070AEBA /* EOS-Swift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = "EOS-Swift Tester";
 			packageProductDependencies = (
+				BAE6444F2E84E5F70070AEBA /* EOS-Swift */,
 			);
 			productName = "EOS-Swift Tester";
 			productReference = BAE644222E84E5D50070AEBA /* EOS-Swift Tester.app */;
@@ -195,6 +201,9 @@
 			);
 			mainGroup = BAE644192E84E5D50070AEBA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BAE6444E2E84E5F70070AEBA /* XCLocalSwiftPackageReference "../EOS-Swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BAE644232E84E5D50070AEBA /* Products */;
 			projectDirPath = "";
@@ -605,6 +614,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		BAE6444E2E84E5F70070AEBA /* XCLocalSwiftPackageReference "../EOS-Swift" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../EOS-Swift";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BAE6444F2E84E5F70070AEBA /* EOS-Swift */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = "EOS-Swift";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BAE6441A2E84E5D50070AEBA /* Project object */;
 }

@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BA79FF402EA88DE2002759ED /* dogmaEffects.yaml in Resources */ = {isa = PBXBuildFile; fileRef = BA79FF3F2EA88DE2002759ED /* dogmaEffects.yaml */; };
+		BA79FF422EA88E07002759ED /* dogmaAttributes.yaml in Resources */ = {isa = PBXBuildFile; fileRef = BA79FF412EA88E07002759ED /* dogmaAttributes.yaml */; };
+		BAB025F22EA88C58007FE5AC /* typeDogma.yaml in Resources */ = {isa = PBXBuildFile; fileRef = BAB025F02EA88C58007FE5AC /* typeDogma.yaml */; };
+		BAB025F32EA88C58007FE5AC /* types.yaml in Resources */ = {isa = PBXBuildFile; fileRef = BAB025F12EA88C58007FE5AC /* types.yaml */; };
+		BAB025F42EA88C58007FE5AC /* categories.yaml in Resources */ = {isa = PBXBuildFile; fileRef = BAB025EF2EA88C58007FE5AC /* categories.yaml */; };
 		BAE644502E84E5F70070AEBA /* EOS-Swift in Frameworks */ = {isa = PBXBuildFile; productRef = BAE6444F2E84E5F70070AEBA /* EOS-Swift */; };
 /* End PBXBuildFile section */
 
@@ -28,6 +33,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		BA79FF3F2EA88DE2002759ED /* dogmaEffects.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = dogmaEffects.yaml; sourceTree = "<group>"; };
+		BA79FF412EA88E07002759ED /* dogmaAttributes.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = dogmaAttributes.yaml; sourceTree = "<group>"; };
+		BAB025EF2EA88C58007FE5AC /* categories.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = categories.yaml; sourceTree = "<group>"; };
+		BAB025F02EA88C58007FE5AC /* typeDogma.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = typeDogma.yaml; sourceTree = "<group>"; };
+		BAB025F12EA88C58007FE5AC /* types.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = types.yaml; sourceTree = "<group>"; };
 		BAE644222E84E5D50070AEBA /* EOS-Swift Tester.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EOS-Swift Tester.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAE644312E84E5D60070AEBA /* EOS-Swift TesterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "EOS-Swift TesterTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAE6443B2E84E5D60070AEBA /* EOS-Swift TesterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "EOS-Swift TesterUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,6 +90,11 @@
 		BAE644192E84E5D50070AEBA = {
 			isa = PBXGroup;
 			children = (
+				BAB025EF2EA88C58007FE5AC /* categories.yaml */,
+				BAB025F02EA88C58007FE5AC /* typeDogma.yaml */,
+				BA79FF3F2EA88DE2002759ED /* dogmaEffects.yaml */,
+				BA79FF412EA88E07002759ED /* dogmaAttributes.yaml */,
+				BAB025F12EA88C58007FE5AC /* types.yaml */,
 				BAE644242E84E5D50070AEBA /* EOS-Swift Tester */,
 				BAE644342E84E5D60070AEBA /* EOS-Swift TesterTests */,
 				BAE6443E2E84E5D60070AEBA /* EOS-Swift TesterUITests */,
@@ -221,6 +236,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BA79FF402EA88DE2002759ED /* dogmaEffects.yaml in Resources */,
+				BAB025F22EA88C58007FE5AC /* typeDogma.yaml in Resources */,
+				BAB025F32EA88C58007FE5AC /* types.yaml in Resources */,
+				BA79FF422EA88E07002759ED /* dogmaAttributes.yaml in Resources */,
+				BAB025F42EA88C58007FE5AC /* categories.yaml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

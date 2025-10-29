@@ -26,17 +26,84 @@ struct TestView: View {
         }
 
         if let fit = viewModel.fit {
-          VStack(spacing: 10) {
-            someStats(for: fit)
-            resists(for: fit)
-            dps(for: fit)
-            modules(for: fit)
-            //              ehp(for: fit)
+          Grid {
+            GridRow {
+              calibration(for: fit)
+              slots(for: fit)
+            }
+
+            GridRow {
+              fittingStats(for: fit)
+            }
+            
+            GridRow {
+              resists(for: fit)
+            }
+            
+            GridRow {
+              dps(for: fit)
+            }
+            
+            GridRow {
+              modules(for: fit)
+            }
+            
+            GridRow {
+              tankStats(for: fit)
+            }
           }
           //Text("Skills: \(fit.skills.length())")
           //dps(for: fit)
 
         }
+      }
+    }
+  }
+  
+  @ViewBuilder
+  func tankStats(for fit: Fit) -> some View {
+    let armorRepRegister = fit.stats.armorRepRegister
+    let shieldRepRegister = fit.stats.shieldRepRegister
+    let value = armorRepRegister.getRps(item: fit.ship!, damageProfile: nil, reload: true)
+    let value2 = shieldRepRegister.getRps(item: fit.ship!, damageProfile: nil, reload: true)
+    
+    VStack {
+      Text("armor")
+      Text("\(value)")
+    }
+    
+    VStack {
+      Text("shield")
+      Text("\(value2)")
+    }
+  }
+  
+  @ViewBuilder
+  func slots(for fit: Fit) -> some View {
+    let turretSlots = fit.stats.turretSlots
+    let launcherSlots = fit.stats.launcherSlots
+    
+    HStack {
+      VStack {
+        Text("Turret")
+        Text("\(turretSlots.used) / \(turretSlots.total)")
+      }
+      VStack {
+        Text("Launcher")
+        Text("\(launcherSlots.used) / \(launcherSlots.total)")
+      }
+    }
+  }
+  
+  @ViewBuilder
+  func calibration(for fit: Fit) -> some View {
+    let cal = fit.stats.calibration
+    let output = Int(cal.output)
+    let used = Int(cal.used)
+    VStack {
+      Text("Calibration")
+      HStack {
+        Text("\(used) / \(output)")
       }
     }
   }
@@ -120,7 +187,7 @@ struct TestView: View {
   }
 
   @ViewBuilder
-  func someStats(for fit: Fit) -> some View {
+  func fittingStats(for fit: Fit) -> some View {
     let cpu = fit.stats.cpu
     let pg = fit.stats.powerGrid
     let calibration = fit.stats.calibration

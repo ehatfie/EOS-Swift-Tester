@@ -65,7 +65,7 @@ final public class DogmaAttributeModel: Sendable {
   }
 
   public init(attributeId: Int64, data: DogmaAttributeData1) {
-    self.attributeID = data.attributeID
+    self.attributeID = data.attributeID ?? attributeId
     self.categoryID = data.categoryID
     self.chargeRechargeTimeID = data.chargeRechargeTimeID
     self.dataType = data.dataType
@@ -95,7 +95,7 @@ final public class DogmaAttributeModel: Sendable {
 }
 
 public struct DogmaAttributeData1: Codable {
-  public let attributeID: Int64
+  public let attributeID: Int64?
   public let categoryID: Int64?
   public let chargeRechargeTimeID: Int64?
   public let dataType: Int
@@ -113,7 +113,7 @@ public struct DogmaAttributeData1: Codable {
   public let unitID: Int?
 
   public init(
-    attributeID: Int64,
+    attributeID: Int64? = nil,
     categoryID: Int64? = nil,
     chargeRechargeTimeID: Int64? = nil,
     dataType: Int = 0,

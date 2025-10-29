@@ -22,6 +22,16 @@ struct DBDataView: View {
       Text("DogmaEffectModels: \(dogmaEffectModels.count)")
       Text("DogmaAttributeModels: \(dogmaAttributeModels.count)")
       Text("TypeDogmaInfoModels: \(typeDogmaInfoModels.count)")
+      
+//      List(dogmaEffectModels) { value in
+//        VStack {
+//          HStack {
+//            Text("\(value.effectID)")
+//            Text(value.effectName)
+//            
+//          }
+//        }
+//      }
     }
   }
 }

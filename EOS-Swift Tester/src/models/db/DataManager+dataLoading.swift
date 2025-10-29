@@ -74,7 +74,9 @@ extension DataManager {
 
     insertModels(data)
   }
+  
   func loadDogmaAttributes() async {
+    print("++ loadDogmaAttributes")
     //try? modelContext.delete(model: DogmaAttributeModel.self)
     let existing = try? modelContext.fetch(
       FetchDescriptor<DogmaAttributeModel>()
@@ -124,6 +126,7 @@ extension DataManager {
   }
 
   func loadDogmaEffectModel() async {
+    print("++ loadDogmaEffectModel")
     let existing = try? modelContext.fetch(FetchDescriptor<DogmaEffectModel>())
     guard existing?.isEmpty ?? true else {
       return
@@ -132,7 +135,9 @@ extension DataManager {
       for: .dogmaEffects,
       type: DogmaEffectData.self
     )
-
+    
+    let effectSet: Set<Int64> = Set<Int64>(results?.compactMap { $0.0 } ?? [])
+    print("++ effectSet count \(effectSet.count) against \(results?.count)")
     let data = results?.map {
       DogmaEffectModel(dogmaEffectId: $0.0, dogmaEffectData: $0.1)
     }
@@ -140,7 +145,7 @@ extension DataManager {
       print("++ no data")
       return
     }
-
+    print("++ inserting \(data.count) dogmaEffectModels")
     insertModels(data)
   }
 

@@ -32,7 +32,7 @@ final public class DogmaEffectModel: Sendable {
     public var resistanceAttributeID: Int64?
     
     public init(dogmaEffectId: Int64, dogmaEffectData: DogmaEffectData) {
-        print("++ effect name \(dogmaEffectData.effectName) \(dogmaEffectId)")
+        print("++ effect name \(dogmaEffectData.name) \(dogmaEffectId)")
         if let displayNameID = dogmaEffectData.displayNameID?.en {
             print("++ displayNameID \(displayNameID)")
         }
@@ -45,19 +45,23 @@ final public class DogmaEffectModel: Sendable {
         dischargeAttributeID = dogmaEffectData.dischargeAttributeID
         distribution = dogmaEffectData.distribution
         durationAttributeID = dogmaEffectData.durationAttributeID
-        effectCategory = dogmaEffectData.effectCategory
-        effectID = dogmaEffectData.effectID
-        effectName = dogmaEffectData.effectName
+        effectCategory = dogmaEffectData.effectCategory ?? -1
+        effectID = dogmaEffectData.effectID ?? dogmaEffectId
+        effectName = dogmaEffectData.name ?? ""
         electronicChance = dogmaEffectData.electronicChance
         guid = dogmaEffectData.guid
         iconID = dogmaEffectData.iconID
         isAssistance = dogmaEffectData.isAssistance
         isOffensive = dogmaEffectData.isOffensive
         isWarpSafe = dogmaEffectData.isWarpSafe
-        self.modifierInfo = (dogmaEffectData.modifierInfo ?? []).map { ModifierInfo($0)}
+        self.modifierInfo = (dogmaEffectData.modifierInfo ?? []).map { ModifierInfo($0) }
         propulsionChance = dogmaEffectData.propulsionChance
         published = dogmaEffectData.published
         rangeChance = dogmaEffectData.rangeChance
+      
+      if self.modifierInfo.isEmpty {
+        print("++ bad modifier")
+      }
     }
     
     static func predicate(
@@ -95,9 +99,9 @@ public struct DogmaEffectData: Codable {
     public let dischargeAttributeID: Int64?
     public let distribution: Int64?
     public let durationAttributeID: Int64?
-    public let effectCategory: Int64
-    public let effectID: Int64
-    public let effectName: String
+    public let effectCategory: Int64?
+    public let effectID: Int64?
+    public let name: String?
     public let electronicChance: Bool
     public let fittingUsageChanceAttributeID: Int64?
     public let falloffAttributeID: Int64?
@@ -122,8 +126,8 @@ public struct DogmaEffectData: Codable {
     distribution: Int64?,
     durationAttributeID: Int64?,
     effectCategory: Int64,
-    effectID: Int64,
-    effectName: String,
+    effectID: Int64?,
+    effectName: String?,
     electronicChance: Bool,
     fittingUsageChanceAttributeID: Int64?,
     falloffAttributeID: Int64?,
@@ -158,7 +162,7 @@ public struct DogmaEffectData: Codable {
     self.durationAttributeID = durationAttributeID
     self.effectCategory = effectCategory
     self.effectID = effectID
-    self.effectName = effectName
+    self.name = effectName
     self.electronicChance = electronicChance
     self.fittingUsageChanceAttributeID = fittingUsageChanceAttributeID
     self.falloffAttributeID = falloffAttributeID

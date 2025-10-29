@@ -48,13 +48,14 @@ class DataManager {
 //    return
     let start = Date()
 //    async let groupIds: () = loadData(for: .groupIDs)
-//    async let typeIds: () = loadData(for: .typeIDs)
+    async let typeIds: () = loadData(for: .typeIDs)
+    let _ = await [typeIds]
 //    async let categoryIds: () = loadData(for: .categoryIDs)
 //    async let marketGroups: () = loadData(for: .marketGroups)
     async let dogmaEffects: () = loadData(for: .dogmaEffects)
     async let dogmaAttrbutes: () = loadData(for: .dogmaAttrbutes)
 //    async let dogmaAttributeCategories: () = loadData(for: .dogmaAttributeCategories)
-    async let typeDogma: () = loadData(for: .typeDogma)
+  async let typeDogma: () = loadData(for: .typeDogma)
     //async let tournamentRuleSets: () = loadData(for: .tournamentRuleSets)
     
     let _ = await [

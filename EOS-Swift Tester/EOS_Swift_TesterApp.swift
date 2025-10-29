@@ -27,7 +27,8 @@ struct EOS_Swift_TesterApp: App {
         TournamentRulesBannedModel.self,
         TournamentRulesPointsModel.self,
         TournamentRulesPointedGroupModel.self,
-        TournamentRulesPointedTypesModel.self
+        TournamentRulesPointedTypesModel.self,
+        ModifierInfo.self
       ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
